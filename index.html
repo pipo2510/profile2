@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์นักศึกษา</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm p-4 flex justify-between items-center z-10 sticky top-0">
+        <div class="flex items-center space-x-4">
+            <!-- University Logo and Name -->
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-graduation-cap text-indigo-600 text-2xl"></i>
+                <h1 class="font-bold text-lg text-indigo-800">มหาวิทยาลัย</h1>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <!-- User Profile and Actions -->
+            <p class="text-sm font-semibold text-gray-700 hidden sm:block">Hello, pipo</p>
+            <div class="relative group">
+                <i class="fas fa-bell text-gray-600 text-lg cursor-pointer"></i>
+                <!-- Notifications Dropdown (example) -->
+                <div class="absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 hidden group-hover:block">
+                    <div class="py-1">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">มีข่าวสารใหม่จากคณะ</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">การบ้านวิชาเขียนโปรแกรมใกล้ครบกำหนด</a>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <i class="fas fa-cog text-gray-600 text-lg cursor-pointer"></i>
+                <!-- Settings Dropdown (example) -->
+                <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 hidden group-hover:block">
+                    <div class="py-1">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">เปลี่ยนรหัสผ่าน</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">ล็อกเอาต์</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-white w-64 p-4 shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out fixed inset-y-0 left-0 overflow-y-auto z-20 md:relative">
+            <h2 class="text-xl font-bold mb-4 text-indigo-800">เมนู</h2>
+            <nav id="nav-menu">
+                <a href="#" data-target="dashboard-content" class="flex items-center p-3 my-2 rounded-md hover:bg-indigo-100 transition-colors duration-200 active-link">
+                    <i class="fas fa-tachometer-alt mr-3 text-indigo-600"></i>
+                    <span class="font-medium text-gray-700">หน้าแดชบอร์ด</span>
+                </a>
+                <a href="#" data-target="courses-content" class="flex items-center p-3 my-2 rounded-md hover:bg-indigo-100 transition-colors duration-200">
+                    <i class="fas fa-book-open mr-3 text-indigo-600"></i>
+                    <span class="font-medium text-gray-700">คอร์สที่เรียน</span>
+                </a>
+                <a href="#" data-target="payments-content" class="flex items-center p-3 my-2 rounded-md hover:bg-indigo-100 transition-colors duration-200">
+                    <i class="fas fa-wallet mr-3 text-indigo-600"></i>
+                    <span class="font-medium text-gray-700">การเงิน</span>
+                </a>
+                <a href="#" data-target="notifications-content" class="flex items-center p-3 my-2 rounded-md hover:bg-indigo-100 transition-colors duration-200">
+                    <i class="fas fa-bell mr-3 text-indigo-600"></i>
+                    <span class="font-medium text-gray-700">การแจ้งเตือน</span>
+                </a>
+                <a href="#" data-target="projects-content" class="flex items-center p-3 my-2 rounded-md hover:bg-indigo-100 transition-colors duration-200">
+                    <i class="fas fa-tasks mr-3 text-indigo-600"></i>
+                    <span class="font-medium text-gray-700">กิจกรรมและโปรเจค</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+            <button id="menu-toggle" class="md:hidden p-2 rounded-md bg-white shadow-md text-gray-600 fixed top-4 left-4 z-30">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">หน้าโปรไฟล์ของฉัน</h1>
+
+            <!-- Dynamic content containers -->
+            <div id="dashboard-content" class="content-section active">
+                <div id="profile-container"></div>
+                <div id="courses-container"></div>
+                <div id="payments-container"></div>
+                <div id="projects-container"></div>
+            </div>
+
+            <div id="courses-content" class="content-section">
+                 <h2 class="text-2xl font-semibold text-gray-800 mb-4">คอร์สเรียนทั้งหมด</h2>
+                <!-- Full Courses List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Course Card 1 -->
+                    <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">การเขียนโปรแกรมเชิงวัตถุ</h3>
+                        <p class="text-sm text-gray-600 mt-2">รหัสวิชา: CS101</p>
+                        <p class="text-sm text-gray-600">สถานะ: เรียนล่าสุด 1 วันที่แล้ว</p>
+                        <p class="text-sm text-gray-600">อาจารย์: สมนึก ใจดี</p>
+                        <p class="text-sm text-gray-600">คะแนนเฉลี่ย: 85%</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">ดูรายละเอียด</button>
+                    </div>
+                    <!-- Course Card 2 -->
+                    <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">สถาปัตยกรรมคอมพิวเตอร์</h3>
+                        <p class="text-sm text-gray-600 mt-2">รหัสวิชา: CS202</p>
+                        <p class="text-sm text-gray-600">สถานะ: ยังไม่มีการเข้าเรียน</p>
+                        <p class="text-sm text-gray-600">อาจารย์: ดร. สมชาย เก่งกาจ</p>
+                        <p class="text-sm text-gray-600">คะแนนเฉลี่ย: N/A</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">ดูรายละเอียด</button>
+                    </div>
+                     <!-- Course Card 3 -->
+                    <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">โครงสร้างข้อมูลและอัลกอริทึม</h3>
+                        <p class="text-sm text-gray-600 mt-2">รหัสวิชา: CS303</p>
+                        <p class="text-sm text-gray-600">สถานะ: การบ้านส่งแล้ว</p>
+                        <p class="text-sm text-gray-600">อาจารย์: ภัทรา ชัยชนะ</p>
+                        <p class="text-sm text-gray-600">คะแนนเฉลี่ย: 95%</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="payments-content" class="content-section">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">การเงินและการชำระเงิน</h2>
+                <!-- Detailed Payments Info -->
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex flex-col">
+                            <span class="text-gray-500 text-sm">รายการ</span>
+                            <span class="font-medium text-gray-800">ค่าธรรมเนียมเทอมที่ 2/2567</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-gray-500 text-sm">จำนวนเงิน</span>
+                            <span class="font-medium text-gray-800">20,000 บาท</span>
+                        </div>
+                         <div class="flex flex-col">
+                            <span class="text-gray-500 text-sm">กำหนดชำระ</span>
+                            <span class="font-medium text-gray-800">30 พ.ย. 2567</span>
+                        </div>
+                         <div class="flex flex-col">
+                            <span class="text-gray-500 text-sm">สถานะ</span>
+                            <span class="font-bold text-red-600">ค้างชำระ</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-right">
+                        <button class="bg-red-500 text-white px-6 py-2 rounded-lg text-sm hover:bg-red-600 transition-colors duration-200">ชำระเงินตอนนี้</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="notifications-content" class="content-section">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">การแจ้งเตือนล่าสุด</h2>
+                 <div class="space-y-4">
+                     <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                         <h3 class="font-semibold text-gray-800">ประกาศจากสำนักทะเบียน</h3>
+                         <p class="text-sm text-gray-600 mt-1">มีการอัปเดตตารางสอบปลายภาคสำหรับนักศึกษาชั้นปีที่ 3 กรุณาตรวจสอบ</p>
+                         <p class="text-xs text-gray-400 mt-2">1 ชั่วโมงที่แล้ว</p>
+                     </div>
+                     <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                         <h3 class="font-semibold text-gray-800">การบ้านวิชาเขียนโปรแกรมใกล้ครบกำหนด</h3>
+                         <p class="text-sm text-gray-600 mt-1">การบ้านบทที่ 5 จะครบกำหนดส่งภายในวันที่ 20 พ.ย. 2567</p>
+                         <p class="text-xs text-gray-400 mt-2">เมื่อวานนี้</p>
+                     </div>
+                     <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                         <h3 class="font-semibold text-gray-800">ข่าวสารจากคณะวิศวกรรมศาสตร์</h3>
+                         <p class="text-sm text-gray-600 mt-1">ขอเชิญเข้าร่วมงานสัมมนา "อนาคตของ AI ในภาคอุตสาหกรรม" วันศุกร์นี้</p>
+                         <p class="text-xs text-gray-400 mt-2">3 วันที่แล้ว</p>
+                     </div>
+                 </div>
+            </div>
+
+            <div id="projects-content" class="content-section">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">กิจกรรมและโปรเจค</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">โปรเจควิจัย: AI สำหรับการเกษตร</h3>
+                        <p class="text-sm text-gray-600 mt-2">สถานะ: อยู่ระหว่างดำเนินการ</p>
+                        <p class="text-sm text-gray-600">บทบาท: ผู้ช่วยวิจัย</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">ติดตามความคืบหน้า</button>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">กิจกรรม: อาสาพัฒนาโรงเรียนในชนบท</h3>
+                        <p class="text-sm text-gray-600 mt-2">สถานะ: เสร็จสิ้น</p>
+                        <p class="text-sm text-gray-600">วันที่: 10 มีนาคม 2567</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">ดูรูปภาพกิจกรรม</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-4 mt-auto">
+        <p class="text-sm">&copy; 2024 มหาวิทยาลัย. สงวนลิขสิทธิ์.</p>
+    </footer>
+
+    <!-- JavaScript for Sidebar Toggle and Dynamic Content Generation -->
+    <script>
+        // Data for dynamic content (unchanged from previous version)
+        const profileData = {
+            name: "พสิษฐ์ไกร ไชยมงคล",
+            studentId: "681540005013-9",
+            faculty: "วิศวกรรมศาสตร์",
+            major: "วิศวกรรมคอมพิวเตอร์",
+            year: "ปีที่ 3",
+            phone: "081-234-5678",
+            email: "sami@example.com",
+            imageUrl: "WIN_20250920_13_18_03_Pro.jpg"
+        };
+        const coursesData = [
+            { title: "การเขียนโปรแกรมเชิงวัตถุ", code: "CS101", status: "เรียนล่าสุด 1 วันที่แล้ว", grade: "85%" },
+            { title: "สถาปัตยกรรมคอมพิวเตอร์", code: "CS202", status: "ยังไม่มีการเข้าเรียน", grade: "N/A" },
+            { title: "โครงสร้างข้อมูลและอัลกอริทึม", code: "CS303", status: "การบ้านส่งแล้ว", grade: "95%" }
+        ];
+        const paymentsData = { status: "ค้างชำระ" };
+        const projectsData = [
+            { title: "โปรเจควิจัย: AI สำหรับการเกษตร", status: "อยู่ระหว่างดำเนินการ", role: "ผู้ช่วยวิจัย" },
+            { title: "กิจกรรม: อาสาพัฒนาโรงเรียนในชนบท", status: "เสร็จสิ้น", date: "10 มีนาคม 2567" }
+        ];
+
+        // Function to render the profile section (unchanged)
+        function renderProfile() {
+            const profileContainer = document.getElementById('profile-container');
+            if (!profileContainer) return;
+            profileContainer.innerHTML = `
+                <section id="profile" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <div class="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+                        <div class="flex-shrink-0">
+                            <img class="w-28 h-28 rounded-full object-cover border-4 border-indigo-200 shadow-md" src="${profileData.imageUrl}" alt="รูปโปรไฟล์">
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <h2 class="text-2xl font-semibold text-gray-800">${profileData.name}</h2>
+                            <p class="text-md text-gray-600 mt-1">รหัสนักศึกษา: ${profileData.studentId}</p>
+                            <p class="text-md text-gray-600">คณะ: ${profileData.faculty}</p>
+                            <p class="text-md text-gray-600">สาขาวิชา: ${profileData.major}</p>
+                            <p class="text-md text-gray-600">ชั้นปี: ${profileData.year}</p>
+                            <div class="mt-4 flex flex-col sm:flex-row justify-center md:justify-start space-y-2 sm:space-y-0 sm:space-x-4">
+                                <a href="tel:${profileData.phone.replace(/-/g, '')}" class="text-gray-600 hover:text-indigo-600 transition-colors duration-200 flex items-center justify-center">
+                                    <i class="fas fa-phone mr-2"></i> ${profileData.phone}
+                                </a>
+                                <a href="mailto:${profileData.email}" class="text-gray-600 hover:text-indigo-600 transition-colors duration-200 flex items-center justify-center">
+                                    <i class="fas fa-envelope mr-2"></i> ${profileData.email}
+                                </a>
+                            </div>
+                            <div class="mt-6 flex flex-col sm:flex-row justify-center md:justify-start space-y-2 sm:space-y-0 sm:space-x-4">
+                                <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors duration-200 shadow-md">แก้ไขข้อมูลส่วนตัว</button>
+                                <button class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors duration-200 shadow-md">เปลี่ยนรหัสผ่าน</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Function to render the courses section (unchanged)
+        function renderCourses() {
+            const coursesContainer = document.getElementById('courses-container');
+            if (!coursesContainer) return;
+            let coursesHtml = `<section id="courses" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">คอร์สที่กำลังเรียน</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">`;
+            
+            coursesData.forEach(course => {
+                coursesHtml += `
+                    <div class="bg-gray-50 rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">${course.title}</h3>
+                        <p class="text-sm text-gray-600">รหัสวิชา: ${course.code}</p>
+                        <p class="text-sm text-gray-600 mt-2">สถานะ: ${course.status}</p>
+                        <p class="text-sm text-gray-600">คะแนนเฉลี่ย: ${course.grade}</p>
+                        <button class="mt-4 bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-600 transition-colors duration-200">เข้าสู่คอร์ส</button>
+                    </div>
+                `;
+            });
+
+            coursesHtml += `</div></section>`;
+            coursesContainer.innerHTML = coursesHtml;
+        }
+
+        // Function to render the payments section (unchanged)
+        function renderPayments() {
+            const paymentsContainer = document.getElementById('payments-container');
+            if (!paymentsContainer) return;
+            const statusColor = paymentsData.status === 'ค้างชำระ' ? 'text-red-600' : 'text-green-600';
+            const buttonColor = paymentsData.status === 'ค้างชำระ' ? 'bg-red-500 hover:bg-red-600' : 'bg-gray-500 hover:bg-gray-600';
+            
+            paymentsContainer.innerHTML = `
+                <section id="payments" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">สถานะการชำระเงิน</h2>
+                    <div class="flex flex-col md:flex-row justify-between items-center bg-gray-50 rounded-lg p-4 shadow-sm border border-gray-200">
+                        <p class="font-medium text-gray-700">ค่าธรรมเนียมเทอมนี้</p>
+                        <p class="text-lg font-bold ${statusColor}">สถานะ: ${paymentsData.status}</p>
+                        <button class="mt-4 md:mt-0 ${buttonColor} text-white px-4 py-2 rounded-lg transition-colors duration-200">ชำระเงิน</button>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Function to render the projects section (unchanged)
+        function renderProjects() {
+            const projectsContainer = document.getElementById('projects-container');
+            if (!projectsContainer) return;
+            let projectsHtml = `<section id="projects" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">กิจกรรมและโปรเจค</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+            
+            projectsData.forEach(project => {
+                projectsHtml += `
+                    <div class="bg-gray-50 rounded-lg p-4 shadow-sm border border-gray-200">
+                        <h3 class="font-bold text-lg text-gray-800">${project.title}</h3>
+                        <p class="text-sm text-gray-600 mt-2">สถานะ: ${project.status}</p>
+                        <p class="text-sm text-gray-600">${project.role ? `บทบาท: ${project.role}` : `วันที่: ${project.date}`}</p>
+                        <button class="mt-4 bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm hover:bg-gray-300 transition-colors duration-200">ติดตามความคืบหน้า</button>
+                    </div>
+                `;
+            });
+
+            projectsHtml += `</div></section>`;
+            projectsContainer.innerHTML = projectsHtml;
+        }
+
+        // Sidebar toggle logic (unchanged)
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Main navigation logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('#nav-menu a');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function showSection(targetId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navLinks.forEach(nav => nav.classList.remove('active-link'));
+                    link.classList.add('active-link');
+                    const targetId = link.getAttribute('data-target');
+                    showSection(targetId);
+                });
+            });
+
+            // Initial render on page load
+            renderProfile();
+            renderCourses();
+            renderPayments();
+            renderProjects();
+        });
+    </script>
+
+</body>
+</html>
